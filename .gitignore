@@ -1,0 +1,19 @@
+# Dependencies
+node_modules/
+
+# Environment variables (never commit real or local credentials)
+.env
+.env.*
+!.env.example
+
+# Transient Playwright execution outputs
+# Note: reports/sample-run/ is intentionally tracked as an example test run report
+/playwright-report/
+/test-results/
+/blob-report/
+/playwright/.cache/
+
+# OS & Editor artifacts
+.DS_Store
+Thumbs.db
+*.log
