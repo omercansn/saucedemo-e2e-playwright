@@ -114,402 +114,398 @@
   },
   "suites": [
     {
-      "title": "auth.spec.ts",
-      "file": "auth.spec.ts",
+      "title": "tc01-valid-login.spec.ts",
+      "file": "tc01-valid-login.spec.ts",
       "column": 0,
       "line": 0,
-      "specs": [],
-      "suites": [
+      "specs": [
         {
-          "title": "Authentication Flows",
-          "file": "auth.spec.ts",
+          "title": "TC-01: successful login with valid standard user displays the product list",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2250,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-07T18:35:58.341Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "abce7435d92812680626-7f3ad1befce680f6496d",
+          "file": "tc01-valid-login.spec.ts",
+          "line": 4,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "tc02-invalid-password-login.spec.ts",
+      "file": "tc02-invalid-password-login.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "TC-02: login with invalid password displays error banner and blocks access",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 1234,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-07T18:35:58.348Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "bc53c5af3d83dfd7b589-2240dec1541b340d1fb0",
+          "file": "tc02-invalid-password-login.spec.ts",
           "line": 5,
-          "column": 6,
-          "specs": [
-            {
-              "title": "TC-01: successful login with valid standard user displays the product list",
-              "ok": true,
-              "tags": [],
-              "tests": [
-                {
-                  "timeout": 30000,
-                  "annotations": [],
-                  "expectedStatus": "passed",
-                  "projectId": "chromium",
-                  "projectName": "chromium",
-                  "results": [
-                    {
-                      "workerIndex": 0,
-                      "parallelIndex": 0,
-                      "status": "passed",
-                      "duration": 1217,
-                      "errors": [],
-                      "stdout": [],
-                      "stderr": [],
-                      "retry": 0,
-                      "startTime": "2026-12-07T18:17:30.489Z",
-                      "annotations": [],
-                      "attachments": []
-                    }
-                  ],
-                  "status": "expected"
-                }
-              ],
-              "id": "d748ac400d08b85935ef-1b47cc4255e4f657cd6e",
-              "file": "auth.spec.ts",
-              "line": 6,
-              "column": 3
-            },
-            {
-              "title": "TC-02: login with invalid password displays error banner and blocks access",
-              "ok": true,
-              "tags": [],
-              "tests": [
-                {
-                  "timeout": 30000,
-                  "annotations": [],
-                  "expectedStatus": "passed",
-                  "projectId": "chromium",
-                  "projectName": "chromium",
-                  "results": [
-                    {
-                      "workerIndex": 1,
-                      "parallelIndex": 1,
-                      "status": "passed",
-                      "duration": 1072,
-                      "errors": [],
-                      "stdout": [],
-                      "stderr": [],
-                      "retry": 0,
-                      "startTime": "2026-12-07T18:17:30.480Z",
-                      "annotations": [],
-                      "attachments": []
-                    }
-                  ],
-                  "status": "expected"
-                }
-              ],
-              "id": "d748ac400d08b85935ef-c6a48af0eebc9a23754e",
-              "file": "auth.spec.ts",
-              "line": 21,
-              "column": 3
-            },
-            {
-              "title": "TC-03: login with locked-out demo user displays locked account error state",
-              "ok": true,
-              "tags": [],
-              "tests": [
-                {
-                  "timeout": 30000,
-                  "annotations": [],
-                  "expectedStatus": "passed",
-                  "projectId": "chromium",
-                  "projectName": "chromium",
-                  "results": [
-                    {
-                      "workerIndex": 2,
-                      "parallelIndex": 2,
-                      "status": "passed",
-                      "duration": 1193,
-                      "errors": [],
-                      "stdout": [],
-                      "stderr": [],
-                      "retry": 0,
-                      "startTime": "2026-12-07T18:17:30.495Z",
-                      "annotations": [],
-                      "attachments": []
-                    }
-                  ],
-                  "status": "expected"
-                }
-              ],
-              "id": "d748ac400d08b85935ef-b1a5dd4680274609079a",
-              "file": "auth.spec.ts",
-              "line": 33,
-              "column": 3
-            }
-          ]
+          "column": 1
         }
       ]
     },
     {
-      "title": "cart.spec.ts",
-      "file": "cart.spec.ts",
+      "title": "tc03-locked-out-user-login.spec.ts",
+      "file": "tc03-locked-out-user-login.spec.ts",
       "column": 0,
       "line": 0,
-      "specs": [],
-      "suites": [
+      "specs": [
         {
-          "title": "Shopping Cart Flows",
-          "file": "cart.spec.ts",
-          "line": 4,
-          "column": 6,
-          "specs": [
+          "title": "TC-03: login with locked-out demo user displays locked account error state",
+          "ok": true,
+          "tags": [],
+          "tests": [
             {
-              "title": "TC-05: adding a product to cart verifies matching name and price, then removing empties cart",
-              "ok": true,
-              "tags": [],
-              "tests": [
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
                 {
-                  "timeout": 30000,
+                  "workerIndex": 2,
+                  "parallelIndex": 2,
+                  "status": "passed",
+                  "duration": 1005,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-07T18:35:58.382Z",
                   "annotations": [],
-                  "expectedStatus": "passed",
-                  "projectId": "chromium",
-                  "projectName": "chromium",
-                  "results": [
-                    {
-                      "workerIndex": 3,
-                      "parallelIndex": 3,
-                      "status": "passed",
-                      "duration": 1377,
-                      "errors": [],
-                      "stdout": [],
-                      "stderr": [],
-                      "retry": 0,
-                      "steps": [
-                        {
-                          "title": "Add product from catalog and verify cart badge updates",
-                          "duration": 77
-                        },
-                        {
-                          "title": "Open cart and verify product name and catalog price parity",
-                          "duration": 71
-                        },
-                        {
-                          "title": "Remove product and verify cart returns to empty state",
-                          "duration": 57
-                        }
-                      ],
-                      "startTime": "2026-12-07T18:17:30.505Z",
-                      "annotations": [],
-                      "attachments": []
-                    }
-                  ],
-                  "status": "expected"
+                  "attachments": []
                 }
               ],
-              "id": "1981448f0b79506fb670-0c276da9662559692be1",
-              "file": "cart.spec.ts",
-              "line": 5,
-              "column": 3
+              "status": "expected"
             }
-          ]
+          ],
+          "id": "af6eb00835025196e08a-fa4c6f07841acca35746",
+          "file": "tc03-locked-out-user-login.spec.ts",
+          "line": 5,
+          "column": 1
         }
       ]
     },
     {
-      "title": "checkout.spec.ts",
-      "file": "checkout.spec.ts",
+      "title": "tc04-sort-products-by-ascending-price.spec.ts",
+      "file": "tc04-sort-products-by-ascending-price.spec.ts",
       "column": 0,
       "line": 0,
-      "specs": [],
-      "suites": [
+      "specs": [
         {
-          "title": "Checkout Flows",
-          "file": "checkout.spec.ts",
-          "line": 4,
-          "column": 6,
-          "specs": [
+          "title": "TC-04: sorting products by ascending price orders items from lowest to highest price",
+          "ok": true,
+          "tags": [],
+          "tests": [
             {
-              "title": "TC-06: completing checkout with valid customer details verifies item, price breakdown, and order completion",
-              "ok": true,
-              "tags": [],
-              "tests": [
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
                 {
-                  "timeout": 30000,
+                  "workerIndex": 3,
+                  "parallelIndex": 3,
+                  "status": "passed",
+                  "duration": 1140,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-07T18:35:58.375Z",
                   "annotations": [],
-                  "expectedStatus": "passed",
-                  "projectId": "chromium",
-                  "projectName": "chromium",
-                  "results": [
-                    {
-                      "workerIndex": 1,
-                      "parallelIndex": 1,
-                      "status": "passed",
-                      "duration": 1593,
-                      "errors": [],
-                      "stdout": [],
-                      "stderr": [],
-                      "retry": 0,
-                      "steps": [
-                        {
-                          "title": "Add product to cart and proceed to checkout",
-                          "duration": 198
-                        },
-                        {
-                          "title": "Submit valid customer details on Checkout Step One",
-                          "duration": 153
-                        },
-                        {
-                          "title": "Verify overview item summary and Subtotal + Tax == Total breakdown",
-                          "duration": 58
-                        },
-                        {
-                          "title": "Finish checkout and verify order confirmation state",
-                          "duration": 99
-                        }
-                      ],
-                      "startTime": "2026-12-07T18:17:31.773Z",
-                      "annotations": [],
-                      "attachments": []
-                    }
-                  ],
-                  "status": "expected"
+                  "attachments": []
                 }
               ],
-              "id": "25ab1bfc84c57e3e3a45-cf57f6480349a8c762d7",
-              "file": "checkout.spec.ts",
-              "line": 5,
-              "column": 3
-            },
-            {
-              "title": "TC-07: leaving required First Name field empty blocks checkout progression with validation error",
-              "ok": true,
-              "tags": [],
-              "tests": [
-                {
-                  "timeout": 30000,
-                  "annotations": [],
-                  "expectedStatus": "passed",
-                  "projectId": "chromium",
-                  "projectName": "chromium",
-                  "results": [
-                    {
-                      "workerIndex": 0,
-                      "parallelIndex": 0,
-                      "status": "passed",
-                      "duration": 1209,
-                      "errors": [],
-                      "stdout": [],
-                      "stderr": [],
-                      "retry": 0,
-                      "steps": [
-                        {
-                          "title": "Add product to cart and navigate to customer details step",
-                          "duration": 206
-                        },
-                        {
-                          "title": "Submit form with empty First Name and verify progression is blocked",
-                          "duration": 171
-                        }
-                      ],
-                      "startTime": "2026-12-07T18:17:31.904Z",
-                      "annotations": [],
-                      "attachments": []
-                    }
-                  ],
-                  "status": "expected"
-                }
-              ],
-              "id": "25ab1bfc84c57e3e3a45-817059e8486add8f32d2",
-              "file": "checkout.spec.ts",
-              "line": 50,
-              "column": 3
-            },
-            {
-              "title": "TC-08: leaving required Postal Code field empty blocks checkout progression with validation error",
-              "ok": true,
-              "tags": [],
-              "tests": [
-                {
-                  "timeout": 30000,
-                  "annotations": [],
-                  "expectedStatus": "passed",
-                  "projectId": "chromium",
-                  "projectName": "chromium",
-                  "results": [
-                    {
-                      "workerIndex": 2,
-                      "parallelIndex": 2,
-                      "status": "passed",
-                      "duration": 1268,
-                      "errors": [],
-                      "stdout": [],
-                      "stderr": [],
-                      "retry": 0,
-                      "steps": [
-                        {
-                          "title": "Add product to cart and navigate to customer details step",
-                          "duration": 217
-                        },
-                        {
-                          "title": "Submit form with empty Postal Code and verify progression is blocked",
-                          "duration": 234
-                        }
-                      ],
-                      "startTime": "2026-12-07T18:17:31.914Z",
-                      "annotations": [],
-                      "attachments": []
-                    }
-                  ],
-                  "status": "expected"
-                }
-              ],
-              "id": "25ab1bfc84c57e3e3a45-8609f6e04133c9213fe3",
-              "file": "checkout.spec.ts",
-              "line": 76,
-              "column": 3
+              "status": "expected"
             }
-          ]
-        }
-      ]
-    },
-    {
-      "title": "inventory.spec.ts",
-      "file": "inventory.spec.ts",
-      "column": 0,
-      "line": 0,
-      "specs": [],
-      "suites": [
-        {
-          "title": "Product Inventory Flows",
-          "file": "inventory.spec.ts",
+          ],
+          "id": "8d585b9ab051c9993f4a-aefc5649084ff7e85da0",
+          "file": "tc04-sort-products-by-ascending-price.spec.ts",
           "line": 3,
-          "column": 6,
-          "specs": [
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "tc05-add-and-remove-cart-item.spec.ts",
+      "file": "tc05-add-and-remove-cart-item.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "TC-05: adding a product to cart verifies matching name and price, then removing empties cart",
+          "ok": true,
+          "tags": [],
+          "tests": [
             {
-              "title": "TC-04: sorting products by ascending price orders items from lowest to highest price",
-              "ok": true,
-              "tags": [],
-              "tests": [
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
                 {
-                  "timeout": 30000,
-                  "annotations": [],
-                  "expectedStatus": "passed",
-                  "projectId": "chromium",
-                  "projectName": "chromium",
-                  "results": [
+                  "workerIndex": 2,
+                  "parallelIndex": 2,
+                  "status": "passed",
+                  "duration": 1091,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "steps": [
                     {
-                      "workerIndex": 3,
-                      "parallelIndex": 3,
-                      "status": "passed",
-                      "duration": 1042,
-                      "errors": [],
-                      "stdout": [],
-                      "stderr": [],
-                      "retry": 0,
-                      "startTime": "2026-12-07T18:17:32.145Z",
-                      "annotations": [],
-                      "attachments": []
+                      "title": "Add product from catalog and verify cart badge updates",
+                      "duration": 101
+                    },
+                    {
+                      "title": "Open cart and verify product name and catalog price parity",
+                      "duration": 95
+                    },
+                    {
+                      "title": "Remove product and verify cart returns to empty state",
+                      "duration": 69
                     }
                   ],
-                  "status": "expected"
+                  "startTime": "2026-12-07T18:35:59.589Z",
+                  "annotations": [],
+                  "attachments": []
                 }
               ],
-              "id": "491382254a121adeeb47-dc3f63c0781857cd58ae",
-              "file": "inventory.spec.ts",
-              "line": 4,
-              "column": 3
+              "status": "expected"
             }
-          ]
+          ],
+          "id": "0d666d7e3c29b7c418df-c3b32c438108de3456e9",
+          "file": "tc05-add-and-remove-cart-item.spec.ts",
+          "line": 4,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "tc06-complete-checkout-valid-customer.spec.ts",
+      "file": "tc06-complete-checkout-valid-customer.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "TC-06: completing checkout with valid customer details verifies item, price breakdown, and order completion",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "parallelIndex": 3,
+                  "status": "passed",
+                  "duration": 1377,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "steps": [
+                    {
+                      "title": "Add product to cart and proceed to checkout",
+                      "duration": 199
+                    },
+                    {
+                      "title": "Submit valid customer details on Checkout Step One",
+                      "duration": 152
+                    },
+                    {
+                      "title": "Verify overview item summary and Subtotal + Tax == Total breakdown",
+                      "duration": 45
+                    },
+                    {
+                      "title": "Finish checkout and verify order confirmation state",
+                      "duration": 96
+                    }
+                  ],
+                  "startTime": "2026-12-07T18:35:59.698Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "7dba1195caa3779691c7-61d85708792e4041002a",
+          "file": "tc06-complete-checkout-valid-customer.spec.ts",
+          "line": 4,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "tc07-checkout-empty-first-name.spec.ts",
+      "file": "tc07-checkout-empty-first-name.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "TC-07: leaving required First Name field empty blocks checkout progression with validation error",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 1431,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "steps": [
+                    {
+                      "title": "Add product to cart and navigate to customer details step",
+                      "duration": 163
+                    },
+                    {
+                      "title": "Submit form with empty First Name and verify progression is blocked",
+                      "duration": 151
+                    }
+                  ],
+                  "startTime": "2026-12-07T18:35:59.762Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "244dc68bb34edf08135c-41fd74398ea385f4d297",
+          "file": "tc07-checkout-empty-first-name.spec.ts",
+          "line": 4,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "tc08-checkout-empty-postal-code.spec.ts",
+      "file": "tc08-checkout-empty-postal-code.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "TC-08: leaving required Postal Code field empty blocks checkout progression with validation error",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 2,
+                  "status": "passed",
+                  "duration": 1241,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "steps": [
+                    {
+                      "title": "Add product to cart and navigate to customer details step",
+                      "duration": 261
+                    },
+                    {
+                      "title": "Submit form with empty Postal Code and verify progression is blocked",
+                      "duration": 136
+                    }
+                  ],
+                  "startTime": "2026-12-07T18:36:00.698Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "b71abb2a3a58a34a3190-59f2edea2298ce086bd5",
+          "file": "tc08-checkout-empty-postal-code.spec.ts",
+          "line": 4,
+          "column": 1
         }
       ]
     }
   ],
   "errors": [],
   "stats": {
-    "startTime": "2026-12-07T18:17:29.806Z",
-    "duration": 3687.773,
+    "startTime": "2026-12-07T18:35:57.674Z",
+    "duration": 4358.964,
     "expected": 8,
     "skipped": 0,
     "unexpected": 0,
