@@ -1,36 +1,36 @@
-# Sample Test Execution Report
+# Örnek Gerçek Test Koşum Raporu
 
-This directory contains an actual execution report captured from running the full suite against `https://www.saucedemo.com`.
+Bu dizin, tüm test paketinin canlı `https://www.saucedemo.com` hedef uygulamasına karşı çalıştırılmasıyla elde edilmiş gerçek bir test koşum raporunu içerir.
 
-## Execution Metadata
+## Koşum Özeti
 
-| Property | Value |
+| Özellik | Değer |
 | :--- | :--- |
-| **Target URL** | `https://www.saucedemo.com` |
-| **Browser Project** | Desktop Chrome (Playwright Chromium) |
-| **Execution Mode** | Headless, `fullyParallel: true` (4 parallel workers) |
-| **Total Tests** | 8 (`TC-01` – `TC-08`) |
-| **Passed / Failed / Flaky** | **8 Passed** / 0 Failed / 0 Flaky |
-| **Total Wall-Clock Duration** | ~4.3 seconds |
+| **Hedef URL** | `https://www.saucedemo.com` |
+| **Tarayıcı Projesi** | Desktop Chrome (Playwright Chromium) |
+| **Koşum Modu** | Headless, `fullyParallel: true` (4 paralel worker) |
+| **Toplam Test Sayısı** | 8 (`TC-01` – `TC-08`) |
+| **Geçen / Kalan / Kararsız (Flaky)** | **8 Geçti (Passed)** / 0 Kaldı / 0 Flaky |
+| **Toplam Koşum Süresi** | ~4,3 saniye |
 
-## Included Report Artifacts
+## Dizindeki Rapor Çıktıları
 
-- `index.html` — Standalone interactive Playwright HTML report showing every test case, worker assignment, step-by-step locator action timings, and configuration metadata.
-- `results.json` — Machine-readable Playwright JSON execution output containing per-spec durations and assertions.
+- `index.html` — Her bir test senaryosunu, worker dağılımını, adım adım seçici (locator) aksiyon sürelerini ve yapılandırma meta verilerini gösteren bağımsız etkileşimli Playwright HTML raporu.
+- `results.json` — Spec bazlı koşum sürelerini ve doğrulama sonuçlarını içeren makinece okunabilir Playwright JSON çıktısı.
 
-## Viewing This Sample Report Locally
+## Örnek Raporu Yerelde Görüntüleme
 
-Run from the repository root:
+Depo kök dizininden aşağıdaki komutu çalıştırın:
 
 ```bash
 npm run report:sample
 ```
 
-Or open `reports/sample-run/index.html` directly in a browser.
+Veya `reports/sample-run/index.html` dosyasını doğrudan tarayıcıda açın.
 
-## Note on Failure Evidence
+## Hata Kanıtları Hakkında Not
 
-All 8 tests passed deterministically during this run (`0` failures), so no failure screenshots or failure traces were emitted for this passing run. When any test fails (locally or in CI), Playwright is configured with:
+Bu örnek koşumda 8 testin tamamı deterministik olarak geçtiği (`0` hata) için başarısızlık ekran görüntüsü veya hata trace dosyası oluşmamıştır. Lokal ortamda veya CI üzerinde herhangi bir test başarısız olduğunda Playwright aşağıdaki yapılandırmayla kanıt üretir:
 
-- `screenshot: 'only-on-failure'` — saves a full PNG screenshot of the failed UI state under `test-results/<test-name>/test-failed-1.png`.
-- `trace: 'retain-on-failure'` — saves a full DOM snapshot, network waterfall, and console timeline archive under `test-results/<test-name>/trace.zip` (inspectable via `npx playwright show-trace <path-to-trace.zip>`).
+- `screenshot: 'only-on-failure'` — Hata anındaki arayüz durumunun tam PNG ekran görüntüsünü `test-results/<test-adi>/test-failed-1.png` altına kaydeder.
+- `trace: 'retain-on-failure'` — Tam DOM anlık görüntüsünü, ağ trafiğini ve konsol zaman çizelgesini `test-results/<test-adi>/trace.zip` arşivine kaydeder (`npx playwright show-trace <trace-dosya-yolu>` komutuyla incelenebilir).

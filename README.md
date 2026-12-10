@@ -1,56 +1,56 @@
-# SauceDemo E2E UI Test Automation (Playwright + TypeScript)
+# SauceDemo Uçtan Uca (E2E) Arayüz Test Otomasyonu (Playwright + TypeScript)
 
 [![Playwright E2E Tests](https://github.com/omercansn/saucedemo-e2e-playwright/actions/workflows/playwright.yml/badge.svg)](https://github.com/omercansn/saucedemo-e2e-playwright/actions/workflows/playwright.yml)
 
-End-to-end UI test automation project built from scratch with **Playwright** and **TypeScript** to verify the core authentication, catalog browsing, cart management, and checkout purchase flows of [SauceDemo](https://www.saucedemo.com/).
+[SauceDemo](https://www.saucedemo.com/) e-ticaret uygulamasının temel kimlik doğrulama, katalog sıralama, sepet yönetimi ve ödeme (checkout) satın alma akışlarını doğrulamak üzere sıfırdan **Playwright** ve **TypeScript** ile geliştirilmiş uçtan uca (E2E) arayüz test otomasyonu projesi.
 
 ---
 
-## 1. Test Target & Scope
+## 1. Test Hedefi ve Kapsam
 
-- **Application Under Test:** `https://www.saucedemo.com/` (accessibility verified prior to implementation via HTTP health check and live headless Chromium inspection).
-- **Suite Size:** **8 independent scenario-based test files** (`TC-01` – `TC-08`) covering all 6 required purchase flows without shared state or execution-order dependencies.
+- **Test Edilen Uygulama (AUT):** `https://www.saucedemo.com/` (geliştirme öncesinde HTTP sağlık kontrolü ve canlı headless Chromium incelemesi ile erişilebilirliği doğrulanmıştır).
+- **Test Paketi Büyüklüğü:** İstenen 6 zorunlu satın alma akışının tamamını ortak durum (shared state) veya koşum sırası bağımlılığı olmadan kapsayan **senaryo bazlı 8 bağımsız test dosyası** (`TC-01` – `TC-08`).
 
-| ID | Scenario Spec File | Flow Covered | Key Verifications |
+| ID | Senaryo Dosyası | Kapsanan Akış | Temel Doğrulamalar |
 | :--- | :--- | :--- | :--- |
-| `TC-01` | `tests/tc01-valid-login.spec.ts` | Successful login | Navigates to `/inventory.html`, displays `Products` header and non-empty product list |
-| `TC-02` | `tests/tc02-invalid-password-login.spec.ts` | Invalid login (wrong password) | Displays authentication error banner and keeps inventory list hidden |
-| `TC-03` | `tests/tc03-locked-out-user-login.spec.ts` | Invalid login (locked-out account) | Displays locked-out account error state and prevents access to catalog |
-| `TC-04` | `tests/tc04-sort-products-by-ascending-price.spec.ts` | Ascending price sort (`lohi`) | Extracts all displayed item prices and verifies numerical non-decreasing order |
-| `TC-05` | `tests/tc05-add-and-remove-cart-item.spec.ts` | Add to cart, verify, and remove | Verifies cart badge, item title, and catalog-to-cart price parity, then verifies empty cart on removal |
-| `TC-06` | `tests/tc06-complete-checkout-valid-customer.spec.ts` | Valid end-to-end checkout | Verifies overview item details, `Subtotal + Tax == Total` math, order confirmation message, and cart reset |
-| `TC-07` | `tests/tc07-checkout-empty-first-name.spec.ts` | Empty required field (`First Name`) | Blocks progression past Step One and renders `"Error: First Name is required"` |
-| `TC-08` | `tests/tc08-checkout-empty-postal-code.spec.ts` | Empty required field (`Postal Code`) | Blocks progression past Step One and renders `"Error: Postal Code is required"` |
+| `TC-01` | `tests/tc01-valid-login.spec.ts` | Başarılı kullanıcı girişi | `/inventory.html` adresine yönlendirir, `Products` başlığını ve boş olmayan ürün listesini görüntüler |
+| `TC-02` | `tests/tc02-invalid-password-login.spec.ts` | Hatalı giriş (yanlış şifre) | Kimlik doğrulama hata mesajını gösterir ve ürün kataloğunu gizli tutar |
+| `TC-03` | `tests/tc03-locked-out-user-login.spec.ts` | Hatalı giriş (kilitli hesap) | Kilitli hesap hata durumunu görüntüler ve ürün kataloğuna erişimi engeller |
+| `TC-04` | `tests/tc04-sort-products-by-ascending-price.spec.ts` | Artan fiyata göre sıralama (`lohi`) | Ekrandaki tüm ürün fiyatlarını okur ve sayısal olarak küçükten büyüğe sıralandığını doğrular |
+| `TC-05` | `tests/tc05-add-and-remove-cart-item.spec.ts` | Sepete ekleme, doğrulama ve silme | Sepet rozetini, ürün adını ve katalog-sepet fiyat eşleşmesini doğrular; silme sonrası sepetin boşaldığını teyit eder |
+| `TC-06` | `tests/tc06-complete-checkout-valid-customer.spec.ts` | Geçerli bilgilerle ödeme tamamlama | Sipariş özeti ürün bilgilerini, `Subtotal + Tax == Total` matematiksel tutarlılığını, sipariş onay mesajını ve sepet sıfırlanmasını doğrular |
+| `TC-07` | `tests/tc07-checkout-empty-first-name.spec.ts` | Zorunlu alanı boş bırakma (`First Name`) | 1. adımdan ileri geçişi engeller ve `"Error: First Name is required"` hata mesajını gösterir |
+| `TC-08` | `tests/tc08-checkout-empty-postal-code.spec.ts` | Zorunlu alanı boş bırakma (`Postal Code`) | 1. adımdan ileri geçişi engeller ve `"Error: Postal Code is required"` hata mesajını gösterir |
 
 ---
 
-## 2. Language Choice & Project Structure
+## 2. Dil Seçimi ve Proje Yapısı
 
-### Why TypeScript + `@playwright/test`?
-- **First-class Playwright ecosystem:** `@playwright/test` natively bundles the test runner, parallel worker isolation, auto-retrying web-first assertions, custom fixtures, HTML/JSON reporters, and failure trace recording without third-party runner glue.
-- **Compile-time safety:** `strict: true` in `tsconfig.json` catches selector API misuse, mistyped test data fields, and missing environment configuration before browser execution begins.
+### Neden TypeScript + `@playwright/test`?
+- **Birinci sınıf Playwright ekosistemi:** `@playwright/test`; harici bir test koşucu veya ek entegrasyon katmanına ihtiyaç duymadan paralel worker izolasyonunu, otomatik yeniden deneyen (auto-retrying) web-first doğrulamaları, özel fixture yapısını, HTML/JSON raporlayıcıları ve hata anı trace kaydını yerleşik olarak sunar.
+- **Derleme zamanı güvenliği:** `tsconfig.json` içindeki `strict: true` ayarı; seçici (selector) API hatalarını, yanlış yazılmış test verisi alanlarını ve eksik ortam yapılandırmalarını daha tarayıcı koşumu başlamadan yakalar.
 
-### Directory Layout
+### Dizin Yapısı
 
 ```text
 saucedemo-e2e-playwright/
 ├── .github/workflows/
-│   └── playwright.yml                                    # GitHub Actions CI workflow with artifact retention
+│   └── playwright.yml                                    # Rapor ve hata kanıtlarını saklayan GitHub Actions CI iş akışı
 ├── reports/
-│   └── sample-run/                                       # Committed actual test execution report (HTML + JSON + summary)
+│   └── sample-run/                                       # Repoya eklenmiş gerçek test koşum raporu (HTML + JSON + özet)
 ├── src/
 │   ├── config/
-│   │   └── env.ts                                        # Fail-fast environment variable loader (dotenv)
+│   │   └── env.ts                                        # Erken hata veren (fail-fast) ortam değişkeni yükleyici (dotenv)
 │   ├── data/
-│   │   └── testData.ts                                   # Non-sensitive domain test data and expected messages
+│   │   └── testData.ts                                   # Hassas olmayan test verileri ve beklenen mesaj sabitleri
 │   ├── fixtures/
-│   │   └── test.fixture.ts                               # Custom Playwright fixtures & isolated authenticated session setup
-│   └── pages/                                            # Page Object Model (UI locators & user actions only)
+│   │   └── test.fixture.ts                               # Özel Playwright fixture'ları ve izole oturum hazırlığı
+│   └── pages/                                            # Page Object Model (yalnızca UI seçicileri ve kullanıcı aksiyonları)
 │       ├── LoginPage.ts
 │       ├── InventoryPage.ts
 │       ├── CartPage.ts
 │       └── CheckoutPage.ts
-├── tests/                                                # 1 scenario = 1 independent spec file (assertions live here)
+├── tests/                                                # 1 senaryo = 1 bağımsız spec dosyası (tüm expect kararları burada)
 │   ├── tc01-valid-login.spec.ts
 │   ├── tc02-invalid-password-login.spec.ts
 │   ├── tc03-locked-out-user-login.spec.ts
@@ -59,51 +59,51 @@ saucedemo-e2e-playwright/
 │   ├── tc06-complete-checkout-valid-customer.spec.ts
 │   ├── tc07-checkout-empty-first-name.spec.ts
 │   └── tc08-checkout-empty-postal-code.spec.ts
-├── .env.example                                          # Safe configuration template (no real credentials committed)
-├── playwright.config.ts                                  # Runner, locator, evidence, parallelism, and retry settings
+├── .env.example                                          # Güvenli yapılandırma şablonu (gerçek kimlik bilgisi içermez)
+├── playwright.config.ts                                  # Koşucu, seçici, kanıt toplama, paralellik ve retry ayarları
 ├── package.json
 └── tsconfig.json
 ```
 
-### Architectural Principles
-1. **Scenario-per-File Organization (`1 Test Scenario = 1 Spec File`):**
-   - Each scenario lives in its own self-contained `.spec.ts` file, eliminating any possibility of accidental file-level variable sharing, simplifying targeted execution (`npx playwright test tc06`), and keeping Playwright worker scheduling naturally parallel at the file boundary.
-2. **Strict Separation of Concerns & Structured Reporting (`test.step`):**
-   - `src/config/env.ts` isolates environment URLs and account credentials from test logic.
-   - `src/pages/*` encapsulates locators and page interactions without hiding `expect()` test assertions.
-   - `tests/tc*.spec.ts` expresses business flows, owns all assertions explicitly, and wraps multi-stage flows in `test.step(...)` blocks so HTML reports and traces display readable, collapsible business stages.
-3. **Resilient Locators & State-Based Waiting:**
-   - SauceDemo exposes semantic `data-test="..."` attributes across its DOM. Setting `testIdAttribute: 'data-test'` in `playwright.config.ts` allows clean `page.getByTestId(...)` queries resilient to CSS refactors or copy changes.
-   - **Zero fixed sleeps (`waitForTimeout`):** Synchronization relies exclusively on Playwright's built-in actionability checks and auto-retrying web-first assertions (`toBeVisible()`, `toBeHidden()`, `toHaveURL()`, `toHaveText()`).
-4. **Session & Test Data Isolation (No Order or Shared-Cart Dependency):**
-   - SauceDemo persists authentication in a browser cookie (`session-username`) and cart items in `window.localStorage` (`cart-contents`).
-   - With `fullyParallel: true`, every `test()` runs inside a brand-new Playwright `BrowserContext` with empty cookies and empty `localStorage`.
-   - The custom `authenticatedInventoryPage` fixture (`src/fixtures/test.fixture.ts`) logs in within that isolated context and explicitly asserts `expect(inventoryPage.cartBadge).toBeHidden()` before yielding control to the test, guaranteeing zero shared-cart leakage regardless of execution order or worker concurrency.
-5. **Retry Policy:**
-   - **Local (`retries: 0`):** Fails immediately so defects or selector regressions are never masked during development.
-   - **CI (`retries: 1`):** Tolerates a single transient network/CDN hiccup when running against the public `saucedemo.com` host. Playwright explicitly flags any test that fails once and passes on retry as **Flaky** (rather than silently hiding it) and retains its failure trace for root-cause analysis.
+### Mimari İlkeler
+1. **Dosya Başına Tek Senaryo Düzeni (`1 Test Senaryosu = 1 Spec Dosyası`):**
+   - Her senaryo kendi bağımsız `.spec.ts` dosyasında yaşar; bu yapı dosya düzeyinde yanlışlıkla ortak değişken paylaşılmasını tamamen önler, tekil senaryo koşumunu (`npx playwright test tc06`) kolaylaştırır ve Playwright worker paralelliğini doğal dosya sınırında tutar.
+2. **Sorumlulukların Ayrılığı ve Yapılandırılmış Raporlama (`test.step`):**
+   - `src/config/env.ts`, ortam URL'sini ve hesap kimlik bilgilerini test mantığından ayırır.
+   - `src/pages/*`, içerisine gizli `expect()` doğrulamaları gömmeden yalnızca eleman seçicilerini ve sayfa etkileşimlerini kapsüller.
+   - `tests/tc*.spec.ts`, iş akışlarını ifade eder, tüm doğrulamalara açıkça sahip olur ve çok aşamalı akışları `test.step(...)` bloklarıyla sararak HTML raporlarda ve trace kayıtlarında okunabilir iş adımları üretir.
+3. **Dayanıklı Seçiciler (Locators) ve Durum Tabanlı Bekleme (State-Based Waiting):**
+   - SauceDemo arayüzü DOM genelinde anlamsal `data-test="..."` nitelikleri sunar. `playwright.config.ts` içinde `testIdAttribute: 'data-test'` tanımlanarak CSS sınıfı veya metin değişikliklerinden etkilenmeyen temiz `page.getByTestId(...)` sorguları kullanılmıştır.
+   - **Sıfır sabit bekleme (`waitForTimeout` yok):** Tüm senkronizasyon yalnızca Playwright'ın yerleşik etkileşime hazırlık (actionability) kontrollerine ve durum tabanlı web-first doğrulamalarına (`toBeVisible()`, `toBeHidden()`, `toHaveURL()`, `toHaveText()`) dayanır.
+4. **Oturum ve Test Verisi İzolasyonu (Koşum Sırası veya Ortak Sepet Bağımlılığı Yok):**
+   - SauceDemo kimlik doğrulamasını tarayıcı çerezinde (`session-username`), sepet içeriğini ise `window.localStorage` (`cart-contents`) üzerinde tutar.
+   - `fullyParallel: true` ayarıyla her `test()` bloğu boş çerezlere ve boş `localStorage` alanına sahip yepyeni bir Playwright `BrowserContext` içinde çalışır.
+   - Özel `authenticatedInventoryPage` fixture'ı (`src/fixtures/test.fixture.ts`), bu izole bağlam içinde giriş yapar ve kontrolü teste devretmeden hemen önce `expect(inventoryPage.cartBadge).toBeHidden()` ön koşulunu doğrulayarak koşum sırasından veya paralel worker sayısından bağımsız sıfır ortak sepet sızıntısı garanti eder.
+5. **Yeniden Deneme (Retry) Politikası:**
+   - **Lokal (`retries: 0`):** Geliştirme sırasında gerçek hataları veya seçici kırılmalarını gizlememek için ilk hatada anında başarısız olur.
+   - **CI (`retries: 1`):** Herkese açık `saucedemo.com` sunucusuna karşı koşarken yaşanabilecek tek seferlik anlık ağ/CDN dalgalanmalarını tolere eder. Playwright ilk denemede kalıp ikinci denemede geçen testi sessizce gizlemek yerine açıkça **Flaky** olarak işaretler ve kök neden analizi için ilk hatanın trace kaydını saklar.
 
 ---
 
-## 3. Getting Started
+## 3. Başlangıç ve Kurulum
 
-### Prerequisites
-- **Node.js** `>= 20.x` (tested locally with Node `v26` and configured in CI with Node `v22` LTS)
+### Ön Koşullar
+- **Node.js** `>= 20.x` (lokalde Node `v26` ile test edilmiş, CI iş akışında Node `v22` LTS olarak yapılandırılmıştır)
 - **npm** `>= 10.x`
 
-### Installation
+### Kurulum
 
 ```bash
-# 1. Install project dependencies
+# 1. Proje bağımlılıklarını yükleyin
 npm ci
 
-# 2. Install the Playwright Chromium browser binary
+# 2. Playwright Chromium tarayıcısını yükleyin
 npx playwright install chromium
 ```
 
-### Configuration (`.env`)
+### Yapılandırma (`.env`)
 
-No credentials are committed to Git. Create a local `.env` file from `.env.example` and populate the public demo accounts displayed on `https://www.saucedemo.com/`:
+Git deposuna hiçbir gerçek kimlik bilgisi eklenmemiştir. `.env.example` şablonundan yerel bir `.env` dosyası oluşturun ve `https://www.saucedemo.com/` giriş ekranında listelenen herkese açık demo hesap bilgilerini tanımlayın:
 
 ```bash
 # macOS / Linux
@@ -113,92 +113,92 @@ cp .env.example .env
 Copy-Item .env.example .env
 ```
 
-Example `.env` structure (see `.env.example`):
+Örnek `.env` yapısı (bkz. `.env.example`):
 
 ```dotenv
 BASE_URL=https://www.saucedemo.com
-SAUCEDEMO_STANDARD_USER=<standard_demo_username>
-SAUCEDEMO_LOCKED_USER=<locked_out_demo_username>
-SAUCEDEMO_PASSWORD=<demo_password>
+SAUCEDEMO_STANDARD_USER=<standard_demo_kullanici_adi>
+SAUCEDEMO_LOCKED_USER=<locked_out_demo_kullanici_adi>
+SAUCEDEMO_PASSWORD=<demo_sifresi>
 ```
 
-> If `.env` (or required CI environment variables) is omitted, `src/config/env.ts` fails fast at startup with a clear actionable error message.
+> `.env` dosyası (veya gerekli CI ortam değişkenleri) eksik bırakılırsa `src/config/env.ts` başlangıç anında açık ve yönlendirici bir hata mesajıyla çalışmayı durdurur (fail-fast).
 
-### Running the Tests (Single Command)
+### Testleri Çalıştırma (Tek Komut)
 
 ```bash
 npm test
 ```
 
-Additional helper commands:
+Yardımcı ek komutlar:
 
-| Command | Description |
+| Komut | Açıklama |
 | :--- | :--- |
-| `npm test` | Run all 8 E2E tests headlessly in parallel |
-| `npm run test:headed` | Run tests in a visible browser window |
-| `npm run test:ui` | Launch Playwright interactive UI mode |
-| `npm run typecheck` | Run TypeScript strict compiler verification (`tsc --noEmit`) |
-| `npm run report` | Open the latest locally generated HTML report |
-| `npm run report:sample` | Open the committed actual test run report (`reports/sample-run/`) |
+| `npm test` | Tüm 8 E2E testi paralel ve arayüzsüz (headless) modda çalıştırır |
+| `npm run test:headed` | Testleri görünür tarayıcı penceresinde çalıştırır |
+| `npm run test:ui` | Playwright etkileşimli UI modunu başlatır |
+| `npm run typecheck` | TypeScript katı tip kontrolünü çalıştırır (`tsc --noEmit`) |
+| `npm run report` | En son üretilen yerel HTML raporunu açar |
+| `npm run report:sample` | Repoda kayıtlı örnek gerçek koşum raporunu açar (`reports/sample-run/`) |
 
 ---
 
-## 4. Test Reports, Failure Evidence & CI Workflow
+## 4. Test Raporları, Hata Kanıtları ve CI İş Akışı
 
-### Accessing Reports & Failure Evidence
-- **Fresh Local Report:** After running `npm test`, an interactive HTML report is generated in `playwright-report/index.html` (viewable via `npm run report`) and structured JSON results are written to `test-results/results.json`.
-- **Included Actual Test Run Report:** An actual execution report is tracked in [`reports/sample-run/`](./reports/sample-run/RUN_SUMMARY.md) (`index.html` + `results.json`). All **8/8 tests passed** in **~3.7–4.3s** across 4 parallel workers with **0 failures** and **0 retries**. You can inspect it immediately without running tests via `npm run report:sample`.
-- **Failure Screenshots & Traces:** Configured in `playwright.config.ts` via `screenshot: 'only-on-failure'` and `trace: 'retain-on-failure'`. Whenever a test fails, Playwright automatically writes `test-failed-1.png` and `trace.zip` (full DOM snapshots, console logs, and network waterfall) under `test-results/`.
+### Raporlara ve Hata Kanıtlarına Erişim
+- **Güncel Yerel Rapor:** `npm test` çalıştırıldıktan sonra `playwright-report/index.html` altında etkileşimli HTML raporu (`npm run report` ile görüntülenebilir) ve `test-results/results.json` altında yapılandırılmış JSON sonuçları üretilir.
+- **Repoya Dahil Edilen Gerçek Test Koşum Raporu:** Gerçek bir koşum çıktısı [`reports/sample-run/`](./reports/sample-run/RUN_SUMMARY.md) dizininde (`index.html` + `results.json`) tutulmaktadır. 4 paralel worker üzerinde **8/8 testin tamamı ~3,7–4,3 saniyede**, **0 hata** ve **0 retry** ile geçmiştir. Testleri çalıştırmadan doğrudan incelemek için `npm run report:sample` komutu kullanılabilir.
+- **Hata Anı Ekran Görüntüleri ve Trace Kayıtları:** `playwright.config.ts` içinde `screenshot: 'only-on-failure'` ve `trace: 'retain-on-failure'` olarak yapılandırılmıştır. Herhangi bir test başarısız olduğunda Playwright otomatik olarak `test-results/` altına `test-failed-1.png` ekran görüntüsünü ve tüm DOM anlık görüntülerini, konsol loglarını ve ağ trafiğini içeren `trace.zip` dosyasını kaydeder.
 
 ### GitHub Actions CI (`.github/workflows/playwright.yml`)
-- Executes automatically on `push` and `pull_request` to `main` (and supports manual `workflow_dispatch`).
-- Runs `npm ci`, `npm run typecheck`, installs Chromium with OS dependencies, and executes `npm test` with credentials injected from **GitHub Repository Secrets** (`SAUCEDEMO_STANDARD_USER`, `SAUCEDEMO_LOCKED_USER`, `SAUCEDEMO_PASSWORD`).
-- Uses `if: ${{ !cancelled() }}` on `actions/upload-artifact@v4` to retain both `playwright-html-report` and `playwright-failure-evidence` for **14 days** even when the test job fails.
+- `main` dalına yapılan her `push` ve `pull_request` işleminde otomatik çalışır (ayrıca manuel `workflow_dispatch` tetiklemesini destekler).
+- `npm ci` ve `npm run typecheck` adımlarını çalıştırır, işletim sistemi bağımlılıklarıyla birlikte Chromium'u kurar ve **GitHub Repository Secrets** (`SAUCEDEMO_STANDARD_USER`, `SAUCEDEMO_LOCKED_USER`, `SAUCEDEMO_PASSWORD`) üzerinden enjekte edilen kimlik bilgileriyle `npm test` koşumunu gerçekleştirir.
+- Test adımı başarısız olsa dahi hem `playwright-html-report` hem de `playwright-failure-evidence` çıktılarını **14 gün** boyunca saklamak için `actions/upload-artifact@v4` üzerinde `if: ${{ !cancelled() }}` koşulunu kullanır.
 
-### Known Limitations & CI Execution Constraints
-1. **External Public Test Target:** CI runs hit the live third-party `https://www.saucedemo.com` server rather than an ephemeral internal staging container; availability, CDN latency, or upstream changes on SauceDemo are outside repository control.
-2. **Ephemeral Runner Provisioning Overhead:** While the 8 Playwright tests execute in **~7 seconds** on GitHub Actions, installing Linux browser system packages via `npx playwright install --with-deps chromium` (`apt-get` font/graphics unpacking) takes **~6–7 minutes** on fresh `ubuntu-latest` runners.
-3. **Fork Pull Request Secrets:** By GitHub security design, repository `secrets.*` are not exposed to workflows triggered from external forks unless explicitly configured.
-4. **Single-Browser Default Matrix:** Default CI runs target Desktop Chromium to keep test execution lean; WebKit, Firefox, and mobile viewports are currently excluded from default pushes.
-
----
-
-## 5. Risks Covered, Exclusions, Flakiness & Next Steps
-
-### Risks Covered
-- **Authentication & Access Control:** Ensures valid users reach the product catalog while invalid passwords and locked-out accounts are rejected without leaking catalog UI.
-- **Catalog Price Sorting Integrity:** Prevents client-side string-vs-number sorting bugs by numerically verifying ascending price order across all rendered products.
-- **Cart State & Price Consistency:** Confirms catalog prices match cart prices and item removal cleanly resets both cart rows and header badge state.
-- **Checkout Revenue & Validation Path:** Protects the primary revenue funnel by validating customer form mandatory fields, `Subtotal + Tax == Total` arithmetic accuracy, and final order confirmation state.
-
-### Exclusions (Intentional Scope Boundaries)
-- Cross-browser/mobile device matrix (`firefox`, `webkit`, mobile viewports) in default runs.
-- Non-functional testing (visual regression snapshots, accessibility WCAG audits via `@axe-core/playwright`, load/performance profiling).
-- SauceDemo's intentional chaos/buggy persona accounts (`problem_user`, `performance_glitch_user`, `error_user`, `visual_user`).
-- Coupon functionality (explicitly scoped to Question 1 as a separate exercise).
-
-### Potential Sources of Flaky Tests & Mitigations Applied
-- **Shared state across parallel tests:** Mitigated via 1-scenario-per-file isolation, Playwright's fresh `BrowserContext` per test, and precondition assertions on an empty cart badge.
-- **Hardcoded catalog price assumptions:** Mitigated by reading catalog prices dynamically at runtime and comparing relative order / math totals (`Subtotal + Tax == Total`).
-- **Third-party network latency spikes:** Mitigated with state-based web-first assertions (`10s` expect timeout, `20s` navigation timeout) and `retries: 1` in CI with trace retention.
-- **UI copy / CSS styling refactors:** Mitigated by anchoring interactions on stable `data-test` attributes rather than XPath or CSS class chains.
-
-### Concrete Next Steps
-1. **Containerized CI Optimization (`mcr.microsoft.com/playwright`):** Run the CI job inside Microsoft's official pre-baked Playwright Docker image to eliminate the ~6–7 minute `apt-get` `--with-deps` provisioning step and reduce total CI wall-clock time under 1 minute.
-2. **Multi-Persona & Cross-Browser Matrix:** Add Firefox, WebKit, mobile viewports (`Pixel 7`, `iPhone 14`), and negative/chaos suites targeting `error_user` on nightly CI schedules.
-3. **Accessibility & Visual Regression Checks:** Integrate `@axe-core/playwright` on key checkout screens and Playwright visual snapshot checks.
+### Bilinen Kısıtlar ve CI Koşum Sınırlamaları
+1. **Harici Açık Test Hedefi:** CI koşumları, izole bir dahili test konteyneri yerine doğrudan üçüncü taraf canlı `https://www.saucedemo.com` sunucusuna çıkar; SauceDemo üzerindeki erişilebilirlik kesintileri, CDN gecikmeleri veya arayüz değişiklikleri depo kontrolü dışındadır.
+2. **Geçici Runner Kurulum Süresi:** GitHub Actions üzerinde 8 Playwright testinin kendisi **~7 saniyede** tamamlansa da sıfır `ubuntu-latest` makinelere `npx playwright install --with-deps chromium` ile Linux sistem/grafik paketlerinin kurulması (`apt-get`) **~6–7 dakika** sürmektedir.
+3. **Fork Pull Request Secret Kısıtı:** GitHub güvenlik mimarisi gereği dış fork'lardan açılan PR iş akışlarına varsayılan olarak depo `secrets.*` değerleri aktarılmaz.
+4. **Tek Tarayıcılı Varsayılan Matris:** Koşum süresini yalın tutmak adına varsayılan CI tetiklemeleri Masaüstü Chromium hedefler; Firefox, WebKit ve mobil görünüm boyutları varsayılan push matrisinin dışında tutulmuştur.
 
 ---
 
-## 6. AI Tool Usage, Verification & References
+## 5. Kapsanan Riskler, Kapsam Dışı Bırakılanlar, Kararsızlık (Flakiness) ve Sonraki Adımlar
 
-### How AI Tools Were Used & Verified
-- **Usage:** An AI coding assistant was used as a pair-programming tool to accelerate TypeScript project scaffolding, Page Object boilerplate structure, and README documentation organization.
-- **Verification Process:**
-  1. **Live DOM Inspection:** Before finalizing Page Objects, every `data-test` attribute, sort `<option>` value, and price label format across all 6 SauceDemo screens was queried directly against live `https://www.saucedemo.com/` using headless Chromium rather than relying on assumed selectors.
-  2. **Static Type Verification:** `npm run typecheck` (`tsc --noEmit`) was executed under TypeScript 7 (`strict: true`), catching and fixing a deprecated `moduleResolution: "node"` compiler option (`TS5108`).
-  3. **Parallel Execution & Report Hygiene:** All 8 scenario files were executed across 4 parallel workers locally and in GitHub Actions CI (`npm test`) to confirm deterministic behavior, and generated HTML/JSON reports were scanned to confirm zero credential leakage.
+### Kapsanan Riskler
+- **Kimlik Doğrulama ve Erişim Kontrolü:** Geçerli kullanıcıların ürün kataloğuna ulaşmasını sağlarken yanlış şifre ve kilitli hesapların katalog arayüzü sızdırılmadan engellendiğini doğrular.
+- **Katalog Fiyat Sıralama Bütünlüğü:** Ekranda listelenen tüm ürünlerin fiyatlarını sayısal olarak karşılaştırarak istemci taraflı metin/sayı sıralama hatalarını önler.
+- **Sepet Durumu ve Fiyat Tutarlılığı:** Katalog fiyatlarının sepet fiyatlarıyla birebir eşleştiğini ve ürün silindiğinde hem sepet satırlarının hem üst bar rozetinin temizlendiğini doğrular.
+- **Ödeme Gelir Akışı ve Form Doğrulaması:** Zorunlu müşteri alanlarını, `Subtotal + Tax == Total` aritmetik doğruluğunu ve nihai sipariş onay ekranını denetleyerek ana satın alma hunisini korur.
 
-### References
-- [Playwright Test Official Documentation](https://playwright.dev/docs/intro) (Fixtures, Page Object Models, Web-First Assertions, Trace Viewer, GitHub Actions CI)
-- [SauceDemo Sample Application](https://www.saucedemo.com/) by Sauce Labs
+### Kapsam Dışı Bırakılanlar (Bilinçli Kapsam Sınırları)
+- Varsayılan koşumlarda çapraz tarayıcı / mobil cihaz matrisi (`firefox`, `webkit`, mobil ekran boyutları).
+- Fonksiyonel olmayan testler (görsel regresyon ekran karşılaştırması, `@axe-core/playwright` ile WCAG erişilebilirlik denetimi, yük/performans profilleme).
+- SauceDemo'nun bilerek hatalı tasarlanmış kaos hesapları (`problem_user`, `performance_glitch_user`, `error_user`, `visual_user`).
+- İndirim kuponu işlevselliği (vaka çalışmasında açıkça Question 1 kapsamında ayrı bir alıştırma olarak tanımlanmıştır).
+
+### Olası Kararsız (Flaky) Test Kaynakları ve Uygulanan Önlemler
+- **Paralel testler arasında ortak durum paylaşımı:** Dosya başına tek senaryo izolasyonu, test başına temiz Playwright `BrowserContext` kullanımı ve boş sepet rozeti ön koşul doğrulamasıyla giderilmiştir.
+- **Sabit kodlanmış katalog fiyatı varsayımları:** Fiyatların çalışma zamanında dinamik okunup bağıl sıralama ve matematiksel toplamlarla (`Subtotal + Tax == Total`) doğrulanması sayesinde giderilmiştir.
+- **Üçüncü taraf ağ gecikmesi dalgalanmaları:** Durum tabanlı web-first doğrulamalar (`10 sn` expect zaman aşımı, `20 sn` gezinme zaman aşımı) ve CI ortamında trace kaydı tutan `retries: 1` politikasıyla yönetilmiştir.
+- **Arayüz metin veya CSS tasarım değişiklikleri:** Etkileşimlerin kırılgan XPath veya CSS sınıf zincirleri yerine kararlı `data-test` niteliklerine bağlanmasıyla önlenmiştir.
+
+### Somut Sonraki Adımlar
+1. **Konteyner Tabanlı CI Optimizasyonu (`mcr.microsoft.com/playwright`):** ~6–7 dakikalık `apt-get --with-deps` kurulum adımını ortadan kaldırmak ve toplam CI süresini 1 dakikanın altına indirmek için CI işini Microsoft'un resmi hazır Playwright Docker imajı üzerinde koşturmak.
+2. **Çoklu Persona ve Çapraz Tarayıcı Matrisi:** Gece (nightly) CI takvimine Firefox, WebKit, mobil görünümler (`Pixel 7`, `iPhone 14`) ve `error_user` odaklı negatif test paketleri eklemek.
+3. **Erişilebilirlik ve Görsel Regresyon Kontrolleri:** Kritik ödeme adımlarına `@axe-core/playwright` erişilebilirlik taraması ve Playwright görsel anlık görüntü kontrolleri entegre etmek.
+
+---
+
+## 6. Yapay Zekâ (AI) Araçlarının Kullanımı, Doğrulama ve Referanslar
+
+### AI Araçları Nasıl Kullanıldı ve Doğrulandı?
+- **Kullanım Alanı:** TypeScript proje iskeletinin kurulması, Page Object şablon yapısı ve README dokümantasyon düzeninin hızlandırılması aşamalarında yardımcı eş-programlama (pair-programming) aracı olarak yapay zekâ kodlama asistanından yararlanılmıştır.
+- **Doğrulama Süreci:**
+  1. **Canlı DOM İncelemesi:** Page Object sınıfları kesinleştirilmeden önce varsayımsal seçicilere güvenmek yerine canlı `https://www.saucedemo.com/` üzerindeki tüm 6 ekranın gerçek `data-test` nitelikleri, sıralama `<option>` değerleri ve fiyat metin formatları headless Chromium ile doğrudan sorgulanarak doğrulanmıştır.
+  2. **Statik Tip Doğrulaması:** TypeScript 7 (`strict: true`) altında `npm run typecheck` (`tsc --noEmit`) çalıştırılmış; kullanımdan kaldırılan `moduleResolution: "node"` derleyici seçeneğinin ürettiği `TS5108` hatası yakalanarak düzeltilmiştir.
+  3. **Paralel Koşum ve Rapor Hijyeni:** Tüm 8 senaryo dosyası hem lokalde 4 paralel worker ile hem de GitHub Actions CI ortamında (`npm test`) gerçek koşumlarla doğrulanmış; üretilen HTML/JSON raporları taranarak hiçbir kimlik bilgisi sızıntısı olmadığı teyit edilmiştir.
+
+### Referanslar
+- [Playwright Test Resmi Dokümantasyonu](https://playwright.dev/docs/intro) (Fixtures, Page Object Models, Web-First Assertions, Trace Viewer, GitHub Actions CI)
+- [SauceDemo Örnek Uygulaması](https://www.saucedemo.com/) — Sauce Labs
